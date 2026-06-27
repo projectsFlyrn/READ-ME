@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ru" id="htmlRoot">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Read ME</title>
+  <meta name="description" content="Official statement. Usernames are not for sale.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b1120">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{--font:'Inter',system-ui,-apple-system,sans-serif;--text:#f0f0ff;--text-dim:rgba(255,255,255,0.12);--bg-overlay:rgba(5,5,15,0.45)}
+    html,body{height:100%;margin:0;padding:0;background:#05050f;font-family:var(--font);color:var(--text);overflow:hidden;cursor:none;user-select:none}
+    .bg-layer{position:fixed;inset:0;z-index:0}
+    .bg-video{width:100%;height:100%;object-fit:cover;filter:brightness(0.45)saturate(1.2)contrast(1.1)}
+    .bg-overlay{position:fixed;inset:0;z-index:1;background:var(--bg-overlay);pointer-events:none}
+    .bg-noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:256px 256px}
+    .cursor{position:fixed;z-index:99999;pointer-events:none;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(167,139,250,0.2),rgba(167,139,250,0.02)70%);border:2px solid rgba(167,139,250,0.25);backdrop-filter:blur(6px)saturate(200%);-webkit-backdrop-filter:blur(6px)saturate(200%);transform:translate(-50%,-50%);transition:width .35s cubic-bezier(.16,1,.3,1),height .35s cubic-bezier(.16,1,.3,1),border-color .35s cubic-bezier(.16,1,.3,1),background .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1);will-change:transform,width,height;box-shadow:0 0 40px rgba(167,139,250,.05),inset 0 0 30px rgba(167,139,250,.02)}
+    .cursor::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:6px;height:6px;border-radius:50%;background:rgba(167,139,250,.3);animation:cursorCore 2s ease-in-out infinite}
+    @keyframes cursorCore{0%,100%{transform:translate(-50%,-50%)scale(1);opacity:.6}50%{transform:translate(-50%,-50%)scale(2.5);opacity:0}}
+    .cursor::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(167,139,250,.05);animation:cursorRing 3s ease-in-out infinite}
+    @keyframes cursorRing{0%,100%{transform:scale(1);opacity:.3}50%{transform:scale(1.8);opacity:0}}
+    .cursor.hover{width:64px;height:64px;border-color:rgba(167,139,250,.4);background:radial-gradient(circle at 30% 30%,rgba(167,139,250,.15),rgba(167,139,250,.01)70%);box-shadow:0 0 80px rgba(167,139,250,.06)}
+    .cursor.click{width:28px;height:28px;border-color:rgba(167,139,250,.6);background:radial-gradient(circle at 30% 30%,rgba(167,139,250,.3),rgba(167,139,250,.05)70%);transition-duration:.08s}
+    .cursor-follower{position:fixed;z-index:99998;pointer-events:none;width:8px;height:8px;border-radius:50%;background:rgba(167,139,250,.06);transform:translate(-50%,-50%);transition:width .3s ease,height .3s ease,background .3s ease;will-change:transform}
+    .notif-container{position:fixed;top:0;left:0;right:0;z-index:100000;pointer-events:none;display:flex;flex-direction:column;align-items:center;padding:.8rem 1rem 0;gap:.6rem}
+    .notif{pointer-events:all;min-width:280px;max-width:480px;width:100%;padding:.8rem 1.4rem;border-radius:16px;background:rgba(20,20,40,.7);backdrop-filter:blur(40px)saturate(200%);-webkit-backdrop-filter:blur(40px)saturate(200%);border:1px solid rgba(255,255,255,.06);box-shadow:0 12px 48px rgba(0,0,0,.4);display:flex;align-items:center;gap:.8rem;transform:translateY(-120px)scale(.9)rotateX(-15deg);opacity:0;transition:transform .6s cubic-bezier(.16,1,.3,1),opacity .5s cubic-bezier(.16,1,.3,1);will-change:transform,opacity}
+    .notif.active{transform:translateY(0)scale(1)rotateX(0deg);opacity:1}
+    .notif.hiding{transform:translateY(-80px)scale(.92)rotateX(10deg);opacity:0;transition:transform .4s cubic-bezier(.16,1,.3,1),opacity .4s cubic-bezier(.16,1,.3,1)}
+    .notif-icon{font-size:1.2rem;flex-shrink:0;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.04)}
+    .notif-text{flex:1;font-size:.9rem;font-weight:500;letter-spacing:.2px;color:#f0f0ff;line-height:1.4}
+    .notif-close{background:0 0;border:none;color:rgba(255,255,255,.15);font-size:1rem;cursor:none;padding:4px 8px;border-radius:8px;transition:all .3s ease;font-family:var(--font);flex-shrink:0;min-height:32px;min-width:32px;display:flex;align-items:center;justify-content:center}
+    .notif-close:hover{color:#fff;background:rgba(255,255,255,.04)}
+    .notif.success .notif-icon{color:#5EEAD4;border-color:rgba(94,234,212,.15);background:rgba(94,234,212,.04)}
+    .notif.success{border-color:rgba(94,234,212,.08)}
+    .notif.error .notif-icon{color:#F472B6;border-color:rgba(244,114,182,.15);background:rgba(244,114,182,.04)}
+    .notif.error{border-color:rgba(244,114,182,.08)}
+    .notif.info .notif-icon{color:#A78BFA;border-color:rgba(167,139,250,.15);background:rgba(167,139,250,.04)}
+    .notif.info{border-color:rgba(167,139,250,.08)}
+    .offline{position:fixed;top:0;left:0;right:0;z-index:9997;background:linear-gradient(90deg,#F472B6,#A78BFA);color:#fff;text-align:center;padding:.5rem;font-weight:600;font-size:.85rem;transform:translateY(-100%);transition:transform .6s cubic-bezier(.16,1,.3,1);letter-spacing:.5px}
+    .offline.show{transform:translateY(0)}
+    .app{position:relative;z-index:2;width:100%;height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem}
+    .reactor{width:100%;max-width:720px;max-height:90vh;background:rgba(255,255,255,.015);backdrop-filter:blur(60px)saturate(200%);-webkit-backdrop-filter:blur(60px)saturate(200%);border-radius:36px;border:1px solid rgba(255,255,255,.025);box-shadow:0 40px 160px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.03);padding:2.4rem 2.8rem;position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform}
+    .reactor::before{content:'';position:absolute;inset:-2px;border-radius:38px;padding:2px;background:conic-gradient(from var(--angle,0deg),transparent 0%,rgba(167,139,250,.15)8%,rgba(94,234,212,.1)22%,rgba(244,114,182,.12)40%,rgba(251,191,36,.06)58%,rgba(167,139,250,.12)78%,rgba(94,234,212,.08)92%,transparent 100%);-webkit-mask:linear-gradient(#fff 0 0)content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:borderSpin 16s linear infinite;will-change:transform}
+    @keyframes borderSpin{to{--angle:360deg}}
+    @property --angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+    .reactor::after{content:'';position:absolute;inset:0;border-radius:36px;background:radial-gradient(ellipse at 20% 25%,rgba(167,139,250,.025),transparent 55%),radial-gradient(ellipse at 80% 75%,rgba(94,234,212,.015),transparent 45%);pointer-events:none}
+    .particles{position:absolute;inset:0;border-radius:36px;overflow:hidden;pointer-events:none}
+    .particle{position:absolute;border-radius:50%;animation:floatParticle linear infinite;will-change:transform}
+    .particle:nth-child(1){left:5%;width:3px;height:3px;background:rgba(167,139,250,.15);animation-duration:22s;animation-delay:0s}
+    .particle:nth-child(2){left:18%;width:2px;height:2px;background:rgba(94,234,212,.1);animation-duration:26s;animation-delay:3s}
+    .particle:nth-child(3){left:32%;width:4px;height:4px;background:rgba(244,114,182,.08);animation-duration:19s;animation-delay:5s}
+    .particle:nth-child(4){left:48%;width:2px;height:2px;background:rgba(167,139,250,.12);animation-duration:24s;animation-delay:2s}
+    .particle:nth-child(5){left:62%;width:3px;height:3px;background:rgba(251,191,36,.06);animation-duration:28s;animation-delay:4s}
+    .particle:nth-child(6){left:78%;width:2px;height:2px;background:rgba(94,234,212,.09);animation-duration:20s;animation-delay:6s}
+    .particle:nth-child(7){left:12%;width:5px;height:5px;background:rgba(167,139,250,.05);animation-duration:30s;animation-delay:8s}
+    .particle:nth-child(8){left:55%;width:2px;height:2px;background:rgba(244,114,182,.1);animation-duration:23s;animation-delay:1s}
+    @keyframes floatParticle{0%{transform:translateY(100vh)scale(0)rotate(0deg);opacity:0}8%{opacity:1;transform:translateY(80vh)scale(1)rotate(20deg)}88%{opacity:1;transform:translateY(10vh)scale(1)rotate(340deg)}100%{transform:translateY(-10vh)scale(0)rotate(360deg);opacity:0}}
+    .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.8rem;position:relative;z-index:2}
+    .brand{display:flex;align-items:baseline;gap:.7rem}
+    .brand-mark{font-size:1.7rem;font-weight:800;background:linear-gradient(135deg,#A78BFA,#5EEAD4,#F472B6);background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-.5px;animation:gradShift 4s ease-in-out infinite}
+    @keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+    .brand-mark::after{content:'◆';font-size:.45rem;color:#5EEAD4;-webkit-text-fill-color:#5EEAD4;margin-left:4px;display:inline-block;animation:markSpin 3s ease-in-out infinite}
+    @keyframes markSpin{0%,100%{transform:scale(1)rotate(0deg);opacity:.8}50%{transform:scale(.5)rotate(180deg);opacity:.2}}
+    .brand-badge{font-size:.5rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);background:rgba(255,255,255,.02);padding:.15rem .9rem;border-radius:20px;border:1px solid rgba(255,255,255,.025);transition:all .4s ease}
+    .controls{display:flex;gap:.4rem;align-items:center}
+    .ctrl-btn{background:rgba(255,255,255,.015);border:1px solid rgba(255,255,255,.025);border-radius:14px;padding:.45rem 1rem;font-size:.85rem;font-weight:500;font-family:var(--font);color:var(--text);cursor:none;transition:all .4s cubic-bezier(.16,1,.3,1);backdrop-filter:blur(8px);min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:.2rem;position:relative;will-change:transform}
+    .ctrl-btn::before{content:'';position:absolute;inset:0;border-radius:14px;background:radial-gradient(circle at var(--mx,50%)var(--my,50%),rgba(167,139,250,.06),transparent 60%);opacity:0;transition:opacity .5s ease;pointer-events:none}
+    .ctrl-btn:hover::before{opacity:1}
+    .ctrl-btn:hover{background:rgba(167,139,250,.035);border-color:rgba(167,139,250,.08);transform:translateY(-2px)scale(1.03);box-shadow:0 8px 40px rgba(167,139,250,.03)}
+    .ctrl-btn:active{transform:scale(.9);transition-duration:.06s}
+    .content{position:relative;z-index:2;max-height:70vh;overflow-y:auto;padding-right:6px}
+    .content::-webkit-scrollbar{width:3px}
+    .content::-webkit-scrollbar-track{background:transparent}
+    .content::-webkit-scrollbar-thumb{background:rgba(167,139,250,.08);border-radius:10px}
+    .content::-webkit-scrollbar-thumb:hover{background:rgba(167,139,250,.15)}
+    h1{font-size:1.4rem;font-weight:700;color:var(--text);margin-bottom:.8rem;letter-spacing:-.3px;background:linear-gradient(135deg,#A78BFA,#5EEAD4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    p{color:rgba(255,255,255,.7);line-height:1.8;margin-bottom:.8rem;font-size:.92rem}
+    .highlight{background:rgba(167,139,250,.04);border-left:3px solid #A78BFA;padding:.8rem 1.2rem;border-radius:0 12px 12px 0;margin:1rem 0;color:var(--text);font-weight:500}
+    .highlight strong{color:#A78BFA}
+    .link{color:#A78BFA;text-decoration:none;font-weight:600;transition:color .3s ease}
+    .link:hover{color:#C4B5FD;text-decoration:underline}
+    .footer-note{margin-top:1.5rem;font-size:.7rem;text-align:center;color:rgba(255,255,255,.1);border-top:1px solid rgba(255,255,255,.03);padding-top:.8rem;line-height:1.8}
+    .footer-note .link{font-weight:500}
+    @media(max-width:768px){.app{padding:.8rem}.reactor{padding:1.6rem 1.4rem;border-radius:26px;max-height:94vh}.reactor::before{border-radius:28px}.brand-mark{font-size:1.4rem}.brand-badge{font-size:.45rem;padding:.1rem .6rem}.ctrl-btn{padding:.3rem .7rem;font-size:.75rem;min-height:36px;border-radius:12px}.content{max-height:65vh}.cursor,.cursor-follower{display:none}body{cursor:auto}*{cursor:auto!important}.notif{font-size:.8rem;padding:.6rem 1rem;border-radius:14px;min-width:auto;max-width:100%}.notif-text{font-size:.8rem}.notif-icon{font-size:1rem;width:24px;height:24px}}
+    @media(max-width:480px){.reactor{padding:1rem .8rem;border-radius:22px}.brand-mark{font-size:1.2rem}.controls{gap:.2rem}.ctrl-btn{padding:.2rem .5rem;font-size:.7rem;min-height:32px;border-radius:10px}.content{max-height:60vh}.notif{padding:.5rem .8rem;border-radius:12px;font-size:.75rem}.notif-text{font-size:.75rem}.notif-container{padding:.4rem .5rem 0}p{font-size:.82rem}h1{font-size:1.1rem}.highlight{font-size:.85rem;padding:.6rem .8rem}}
+    @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.particle{display:none!important}.reactor::before{animation:none!important}.cursor,.cursor-follower{display:none!important}body{cursor:auto!important}*{cursor:auto!important}}
+    @media print{.bg-layer,.bg-overlay,.bg-noise,.particles,.cursor,.cursor-follower,.notif-container{display:none!important}.reactor{background:#fff!important;backdrop-filter:none!important;border:1px solid #ddd!important;box-shadow:none!important;border-radius:0!important;padding:1rem!important}.reactor::before,.reactor::after{display:none!important}.ctrl-btn{display:none!important}body{background:#fff!important;color:#000!important;cursor:auto!important;overflow:visible!important}.app{height:auto!important;padding:.5rem!important}.brand-mark{-webkit-text-fill-color:#000!important;background:0 0!important;color:#000!important}p{color:#333!important}.highlight{border-left-color:#666!important;background:#f5f5f5!important}.highlight strong{color:#666!important}.link{color:#0066cc!important}.footer-note{color:#999!important;border-top-color:#ddd!important}}
+  </style>
+</head>
+<body>
+
+  <div class="bg-layer">
+    <video class="bg-video" autoplay muted loop playsinline>
+      <source src="assets/background.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="bg-overlay"></div>
+  <div class="bg-noise"></div>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" id="cursorFollower" aria-hidden="true"></div>
+
+  <div class="notif-container" id="notifContainer"></div>
+
+  <div class="offline" id="offline">📡 Where connection?</div>
+
+  <div class="app">
+    <div class="reactor" id="reactor">
+
+      <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+      </div>
+
+      <div class="header">
+        <div class="brand">
+          <span class="brand-mark">@flyrn</span>
+          <span class="brand-badge">Read ME</span>
+        </div>
+        <div class="controls">
+          <button class="ctrl-btn" id="langToggle">RU lang</button>
+        </div>
+      </div>
+
+      <div class="content" id="contentWrap">
+        
+        <div id="disclaimerRu">
+          <h1>Официальное заявление</h1>
+          
+          <p>Настоящим документом подтверждаю, что все учётные записи, представленные в данной коллекции, являются моей исключительной собственностью. Каждый из указанных идентификаторов закреплён за моим основным профилем <a href="https://t.me/flyrn" target="_blank" rel="noopener noreferrer" class="link">@flyrn</a>, а также за каналами, находящимися под моим прямым управлением.</p>
+
+          <div class="highlight">
+            ⚖️ <strong>Настоящим уведомляю, что не осуществляю и не буду осуществлять отчуждение, обмен или передачу прав на указанные учётные записи.</strong><br>
+            Данный ресурс является публичным портфолио и не является офертой, аукционом или приглашением к совершению сделок.
+          </div>
+
+          <p>Представленная коллекция существует исключительно в демонстрационных целях и предназначена для ознакомления с составом принадлежащих мне цифровых активов. Любые попытки приобретения, аренды или получения прав на перечисленные учётные записи не имеют юридической силы и не подлежат рассмотрению.</p>
+
+          <h2 style="font-size:.95rem;font-weight:600;color:var(--text);margin:1.2rem 0 .5rem 0;letter-spacing:-.2px">📌 Юридическая позиция</h2>
+          <p>В условиях роста мошеннических схем и спекулятивной активности вокруг цифровых идентификаторов считаю необходимым публично зафиксировать свою позицию: <strong>я не участвую в переговорах о продаже, не устанавливаю ценовых ориентиров и не рассматриваю коммерческие предложения в отношении любого из перечисленных имён</strong>.</p>
+          <p>Любые третьи лица, заявляющие о наличии полномочий действовать от моего имени или от имени данной коллекции с целью извлечения прибыли, вводят общественность в заблуждение. Настоятельно рекомендую игнорировать подобные обращения и проявлять повышенную бдительность.</p>
+
+          <h2 style="font-size:.95rem;font-weight:600;color:var(--text);margin:1.2rem 0 .5rem 0;letter-spacing:-.2px">🛡️ Политика конфиденциальности</h2>
+          <p>Настоящий сайт не осуществляет сбор, обработку или передачу персональных данных посетителей. Сторонние аналитические системы и трекеры отсутствуют. Единственная функция ресурса — открытая публичная демонстрация коллекции в прозрачном формате.</p>
+          <p>Я не принимаю предоплат, не осуществляю финансовых операций и не имею отношения к деятельности криптовалютных сервисов. Если вам поступают предложения со ссылкой на мой сайт или мой идентификатор — это свидетельствует о мошеннических действиях. Прошу соблюдать осторожность.</p>
+
+          <div class="footer-note">
+            © 2026 · <a href="https://t.me/flyrn" target="_blank" rel="noopener noreferrer" class="link">@flyrn</a>. Все права защищены.<br>
+            Контакт для общих вопросов: <a href="https://t.me/flyrn" target="_blank" rel="noopener noreferrer" class="link">@flyrn</a>
+          </div>
+        </div>
+
+        <div id="disclaimerEn" style="display:none;">
+          <h1>⚖️ Official Statement</h1>
+          
+          <p>I hereby confirm that all accounts presented in this collection are my exclusive property. Each of the listed identifiers is associated with my primary profile <a href="https://t.me/flyrn" target="_blank" rel="noopener noreferrer" class="link">@flyrn</a>, as well as channels under my direct management.</p>
+
+          <div class="highlight">
+            ⚖️ <strong>I hereby declare that I do not and will not engage in the alienation, exchange, or transfer of rights to the aforementioned accounts.</strong><br>
+            This resource is a public portfolio and does not constitute an offer, auction, or invitation to enter into any transaction.
+          </div>
+
+          <p>The presented collection exists solely for demonstration purposes and is intended to provide visibility into the composition of my digital assets. Any attempts to acquire, rent, or obtain rights to the listed accounts have no legal effect and will not be considered.</p>
+
+          <h2 style="font-size:.95rem;font-weight:600;color:var(--text);margin:1.2rem 0 .5rem 0;letter-spacing:-.2px">📌 Legal Position</h2>
+          <p>In light of increasing fraudulent schemes and speculative activity surrounding digital identifiers, I find it necessary to publicly establish my position: <strong>I do not participate in sale negotiations, establish pricing benchmarks, or consider commercial offers regarding any of the listed names</strong>.</p>
+          <p>Any third parties claiming to have the authority to act on my behalf or on behalf of this collection for profit are misleading the public. I strongly advise ignoring such communications and exercising heightened vigilance.</p>
+
+          <h2 style="font-size:.95rem;font-weight:600;color:var(--text);margin:1.2rem 0 .5rem 0;letter-spacing:-.2px">🛡️ Privacy Policy</h2>
+          <p>This website does not collect, process, or transmit visitors' personal data. Third-party analytics systems and trackers are not present. The sole function of this resource is the open public display of the collection in a transparent format.</p>
+          <p>I do not accept advance payments, conduct financial transactions, or have any affiliation with cryptocurrency services. If you receive offers referencing my website or my identifier — this indicates fraudulent activity. Please exercise caution.</p>
+
+          <div class="footer-note">
+            © 2026 · <a href="https://t.me/flyrn" target="_blank" rel="noopener noreferrer" class="link">@flyrn</a>. All rights reserved.<br>
+            Contact for general inquiries: <a href="https://t.me/flyrn" target="_blank" rel="noopener noreferrer" class="link">@flyrn</a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var lang = localStorage.getItem('disclaimerLang') || 'ru';
+      var notifQueue = [];
+      var isNotifShowing = false;
+
+      var ruDiv = document.getElementById('disclaimerRu');
+      var enDiv = document.getElementById('disclaimerEn');
+      var langBtn = document.getElementById('langToggle');
+      var notifContainer = document.getElementById('notifContainer');
+
+      var cursor = document.getElementById('cursor');
+      var follower = document.getElementById('cursorFollower');
+      var cx = 0, cy = 0, fx = 0, fy = 0, tx = 0, ty = 0;
+
+      function updateCursor() {
+        cx += (tx - cx) * 0.12;
+        cy += (ty - cy) * 0.12;
+        fx += (tx - fx) * 0.05;
+        fy += (ty - fy) * 0.05;
+        cursor.style.transform = 'translate(' + cx + 'px, ' + cy + 'px)';
+        follower.style.transform = 'translate(' + fx + 'px, ' + fy + 'px)';
+        requestAnimationFrame(updateCursor);
+      }
+
+      document.addEventListener('mousemove', function(e) {
+        tx = e.clientX;
+        ty = e.clientY;
+        document.querySelectorAll('.ctrl-btn, .notif-close, .link').forEach(function(el) {
+          var r = el.getBoundingClientRect();
+          var x = ((e.clientX - r.left) / r.width * 100);
+          var y = ((e.clientY - r.top) / r.height * 100);
+          el.style.setProperty('--mx', x + '%');
+          el.style.setProperty('--my', y + '%');
+        });
+      });
+
+      var interactiveEls = document.querySelectorAll('.ctrl-btn, .notif-close, .link');
+      interactiveEls.forEach(function(el) {
+        el.addEventListener('mouseenter', function() {
+          cursor.classList.add('hover');
+          follower.style.width = '16px';
+          follower.style.height = '16px';
+          follower.style.background = 'rgba(167, 139, 250, 0.02)';
+        });
+        el.addEventListener('mouseleave', function() {
+          cursor.classList.remove('hover');
+          follower.style.width = '8px';
+          follower.style.height = '8px';
+          follower.style.background = 'rgba(167, 139, 250, 0.04)';
+        });
+        el.addEventListener('mousedown', function() {
+          cursor.classList.add('click');
+          follower.style.width = '4px';
+          follower.style.height = '4px';
+          follower.style.background = 'rgba(167, 139, 250, 0.08)';
+        });
+        el.addEventListener('mouseup', function() {
+          cursor.classList.remove('click');
+          follower.style.width = '16px';
+          follower.style.height = '16px';
+          follower.style.background = 'rgba(167, 139, 250, 0.02)';
+          setTimeout(function() {
+            follower.style.width = '8px';
+            follower.style.height = '8px';
+            follower.style.background = 'rgba(167, 139, 250, 0.04)';
+          }, 200);
+        });
+      });
+
+      if ('ontouchstart' in window) {
+        cursor.style.display = 'none';
+        follower.style.display = 'none';
+        document.body.style.cursor = 'auto';
+        document.querySelectorAll('*').forEach(function(el) { el.style.cursor = 'auto'; });
+      }
+
+      updateCursor();
+
+      var reactor = document.getElementById('reactor');
+      var rx = 0, ry = 0, txP = 0, tyP = 0;
+
+      document.addEventListener('mousemove', function(e) {
+        var rect = reactor.getBoundingClientRect();
+        var cx = rect.left + rect.width / 2;
+        var cy = rect.top + rect.height / 2;
+        txP = ((e.clientX - cx) / rect.width) * 4;
+        tyP = ((e.clientY - cy) / rect.height) * 4;
+      });
+
+      function parallaxLoop() {
+        rx += (txP - rx) * 0.04;
+        ry += (tyP - ry) * 0.04;
+        reactor.style.transform = 'perspective(1200px) rotateY(' + rx + 'deg) rotateX(' + (-ry) + 'deg) scale(1.003)';
+        requestAnimationFrame(parallaxLoop);
+      }
+      parallaxLoop();
+
+      function showNotification(message, type, duration) {
+        type = type || 'info';
+        duration = duration || 2800;
+        var icons = { success: '✓', error: '✕', info: '✦' };
+        notifQueue.push({ message: message, type: type, duration: duration, icon: icons[type] || '✦' });
+        if (!isNotifShowing) processQueue();
+      }
+
+      function processQueue() {
+        if (notifQueue.length === 0) { isNotifShowing = false; return; }
+        isNotifShowing = true;
+        var item = notifQueue.shift();
+        var el = document.createElement('div');
+        el.className = 'notif ' + item.type;
+        el.innerHTML = '<div class="notif-icon">' + item.icon + '</div><span class="notif-text">' + item.message + '</span><button class="notif-close">✕</button>';
+        notifContainer.appendChild(el);
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() { el.classList.add('active'); });
+        });
+
+        el.querySelector('.notif-close').addEventListener('click', function() { closeNotif(el); });
+        var timer = setTimeout(function() { closeNotif(el); }, item.duration);
+        el._timer = timer;
+        el._close = function() { clearTimeout(timer); closeNotif(el); };
+      }
+
+      function closeNotif(el) {
+        if (!el || el._closed) return;
+        el._closed = true;
+        el.classList.remove('active');
+        el.classList.add('hiding');
+        clearTimeout(el._timer);
+        setTimeout(function() {
+          if (el.parentNode) el.remove();
+          processQueue();
+        }, 400);
+      }
+
+      function setLang(l) {
+        lang = l;
+        if (l === 'ru') {
+          ruDiv.style.display = 'block';
+          enDiv.style.display = 'none';
+          langBtn.textContent = '🌐 RU';
+        } else {
+          ruDiv.style.display = 'none';
+          enDiv.style.display = 'block';
+          langBtn.textContent = '🌐 EN';
+        }
+        localStorage.setItem('disclaimerLang', l);
+      }
+
+      langBtn.addEventListener('click', function() {
+        var next = lang === 'ru' ? 'en' : 'ru';
+        setLang(next);
+        showNotification(next === 'ru' ? '🌐 Русский' : '🌐 English', 'info', 1500);
+        langBtn.style.transform = 'scale(0.8) rotate(-10deg)';
+        setTimeout(function() { langBtn.style.transform = ''; }, 400);
+      });
+
+      var saved = localStorage.getItem('disclaimerLang') || 'ru';
+      setLang(saved);
+
+      var offline = document.getElementById('offline');
+      window.addEventListener('online', function() {
+        offline.classList.remove('show');
+        showNotification('📡 Connection restored', 'success', 1500);
+      });
+      window.addEventListener('offline', function() {
+        offline.classList.add('show');
+        offline.textContent = '📡 No connection';
+        showNotification('📡 No connection', 'error', 3000);
+      });
+
+      var contentWrap = document.getElementById('contentWrap');
+      var scrollTarget = 0;
+      contentWrap.addEventListener('wheel', function(e) {
+        e.preventDefault();
+        scrollTarget += e.deltaY * 0.8;
+        scrollTarget = Math.max(0, Math.min(scrollTarget, contentWrap.scrollHeight - contentWrap.clientHeight));
+        contentWrap.scrollTo({ top: scrollTarget, behavior: 'smooth' });
+      }, { passive: false });
+
+      document.querySelectorAll('.ctrl-btn, .notif-close, .link').forEach(function(el) {
+        el.style.cursor = 'none';
+      });
+
+      setTimeout(function() {
+        showNotification('👋', 'info', 2000);
+      }, 500);
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.notif').forEach(function(el) {
+            if (el._close) el._close();
+          });
+        }
+      });
+
+    })();
+  </script>
+
+</body>
+</html>
